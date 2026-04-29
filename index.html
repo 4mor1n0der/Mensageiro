@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politécnico Mensageiro | Complexo Escolar Privado — Huambo, Angola</title>
+    <meta name="description"
+        content="Complexo Escolar Privado Politécnico Mensageiro — Ensino Primário, I e II Ciclo, Médio Técnico e ATL em Huambo, Angola. Excelência educacional desde 2015.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #2563eb;
+            --secondary: #f59e0b;
+            --secondary-light: #fbbf24;
+            --accent: #10b981;
+            --dark: #0f172a;
+            --dark-2: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #cbd5e1;
+            --g1: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            --g2: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+            --g3: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #312e81 100%);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.15);
+            --radius: 20px;
+            --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+            background: #fff;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 0;
+            transition: all var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(24px);
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.1);
+            padding: .7rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: .9rem;
+            text-decoration: none;
+            color: white;
+            transition: color var(--transition);
+        }
+
+        .navbar.scrolled .logo {
+            color: var(--primary);
+        }
+
+        .logo img {
+            height: 44px;
+            width: 44px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: .7rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            opacity: .85;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, .9);
+            font-weight: 500;
+            font-size: .92rem;
+            position: relative;
+            transition: color var(--transition);
+        }
+
+        .navbar.scrolled .nav-links a {
+            color: var(--dark);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-cta {
+            background: var(--secondary) !important;
+            color: var(--dark) !important;
+            padding: .5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700 !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: color var(--transition);
+        }
+
+        .navbar.scrolled .mobile-menu-btn {
+            color: var(--primary);
+        }
+
+        /* mobile menu */
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .6);
+            z-index: 998;
+            backdrop-filter: blur(4px);
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100%;
+            background: var(--dark);
+            z-index: 999;
+            padding: 5rem 2rem 2rem;
+            transition: right var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .mobile-nav.open {
+            right: 0;
+        }
+
+        .mobile-overlay.open {
+            display: block;
+        }
+
+        .mobile-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        .mobile-nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: .8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .mobile-nav a:hover {
+            color: var(--secondary);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('Estrutura1.png');
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(15, 23, 42, .88) 0%, rgba(30, 58, 138, .75) 50%, rgba(49, 46, 129, .7) 100%);
+        }
+
+        .hero-particles {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(245, 158, 11, .5);
+            border-radius: 50%;
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0
+            }
+
+            10% {
+                opacity: 1
+            }
+
+            90% {
+                opacity: .5
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            padding-top: 6rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3.8rem;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp .8s ease forwards;
+        }
+
+        .hero-text h1 em {
+            color: var(--secondary);
+            font-style: normal;
+            display: block;
+        }
+
+        .hero-text p {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, .85);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp .8s ease .2s forwards;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp .8s ease .4s forwards;
+        }
+
+        .btn {
+            padding: .9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            font-size: .95rem;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--dark);
+            box-shadow: 0 4px 20px rgba(245, 158, 11, .4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(245, 158, 11, .55);
+        }
+
+        .btn-outline {
+            border: 2px solid rgba(255, 255, 255, .4);
+            color: white;
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+            border-color: white;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin-top: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp .8s ease .6s forwards;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.3rem 1rem;
+            background: rgba(255, 255, 255, .1);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, .2);
+            transition: all var(--transition);
+        }
+
+        .stat-item:hover {
+            background: rgba(255, 255, 255, .18);
+            transform: translateY(-4px);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            display: block;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, .8);
+            font-size: .82rem;
+            margin-top: .3rem;
+            letter-spacing: .5px;
+        }
+
+        .hero-image-wrap {
+            position: relative;
+            opacity: 0;
+            transform: translateX(50px);
+            animation: fadeLeft 1s ease .5s forwards;
+        }
+
+        .hero-img-card {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, .5);
+            position: relative;
+        }
+
+        .hero-img-card img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-img-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, .5), transparent);
+            z-index: 1;
+        }
+
+        .hero-badge {
+            position: absolute;
+            z-index: 2;
+            background: white;
+            padding: 1.2rem 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, .25);
+            animation: floatCard 5s infinite ease-in-out;
+        }
+
+        .hero-badge-1 {
+            top: 8%;
+            left: -24px;
+            animation-delay: 0s;
+        }
+
+        .hero-badge-2 {
+            bottom: 12%;
+            right: -24px;
+            animation-delay: 2.5s;
+        }
+
+        .hero-badge i {
+            font-size: 1.4rem;
+            margin-bottom: .4rem;
+            display: block;
+        }
+
+        .hero-badge .b-label {
+            font-size: .75rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .hero-badge .b-val {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: .95rem;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .5rem;
+            color: rgba(255, 255, 255, .7);
+            font-size: .8rem;
+            letter-spacing: 1px;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-down i {
+            font-size: 1.2rem;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0)
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(8px)
+            }
+        }
+
+        @keyframes floatCard {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-14px)
+            }
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes fadeLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0)
+            }
+        }
+
+        /* ── GENERAL SECTION STYLES ── */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: .45rem 1.1rem;
+            background: rgba(30, 58, 138, .1);
+            color: var(--primary);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: .82rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-size: 2.6rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 1.05rem;
+            max-width: 620px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all .8s ease;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── ABOUT ── */
+        .about {
+            padding: 7rem 0;
+            background: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: rgba(30, 58, 138, .04);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-img-wrap {
+            position: relative;
+        }
+
+        .about-img-main {
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-img-main img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            display: block;
+            transition: transform .6s ease;
+        }
+
+        .about-img-main:hover img {
+            transform: scale(1.04);
+        }
+
+        .exp-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--g2);
+            color: var(--dark);
+            padding: 1.8rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(245, 158, 11, .35);
+        }
+
+        .exp-badge .years {
+            font-size: 2.8rem;
+            font-weight: 800;
+            display: block;
+            line-height: 1;
+        }
+
+        .exp-badge .text {
+            font-size: .85rem;
+            font-weight: 600;
+            margin-top: .4rem;
+            line-height: 1.3;
+        }
+
+        .about-content h3 {
+            font-size: 2.1rem;
+            margin-bottom: 1.2rem;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+
+        .about-content p {
+            color: var(--gray);
+            margin-bottom: 1.2rem;
+            line-height: 1.9;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 1.8rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .8rem;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: .93rem;
+        }
+
+        .features-list i {
+            width: 30px;
+            height: 30px;
+            background: rgba(16, 185, 129, .12);
+            color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .8rem;
+            flex-shrink: 0;
+        }
+
+        /* ── WHY US ── */
+        .why-us {
+            padding: 6rem 0;
+            background: var(--g3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-us::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: rgba(245, 158, 11, .08);
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .why-us::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: rgba(99, 102, 241, .1);
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        .why-us .section-tag {
+            background: rgba(245, 158, 11, .15);
+            color: var(--secondary);
+        }
+
+        .why-us .section-title {
+            color: white;
+        }
+
+        .why-us .section-subtitle {
+            color: rgba(255, 255, 255, .7);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 3.5rem;
+        }
+
+        .why-card {
+            background: rgba(255, 255, 255, .07);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: var(--radius);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all var(--transition);
+            backdrop-filter: blur(8px);
+        }
+
+        .why-card:hover {
+            background: rgba(255, 255, 255, .13);
+            transform: translateY(-8px);
+            border-color: rgba(245, 158, 11, .4);
+        }
+
+        .why-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1.2rem;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+        }
+
+        .why-num {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--secondary);
+            display: block;
+            line-height: 1;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .why-label {
+            color: rgba(255, 255, 255, .75);
+            font-size: .88rem;
+            margin-top: .5rem;
+            line-height: 1.4;
+        }
+
+        /* ── EDUCATION ── */
+        .education {
+            padding: 7rem 0;
+            background: linear-gradient(180deg, #f8fafc 0%, #fff 100%);
+        }
+
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-top: 3rem;
+        }
+
+        .level-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 2.2rem;
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, .04);
+        }
+
+        .level-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            transform: scaleX(0);
+            transition: transform var(--transition);
+        }
+
+        .level-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .level-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .level-card.c-blue::before {
+            background: linear-gradient(90deg, #1e3a8a, #60a5fa);
+        }
+
+        .level-card.c-green::before {
+            background: linear-gradient(90deg, #059669, #34d399);
+        }
+
+        .level-card.c-orange::before {
+            background: linear-gradient(90deg, #d97706, #fbbf24);
+        }
+
+        .level-card.c-purple::before {
+            background: linear-gradient(90deg, #7c3aed, #a78bfa);
+        }
+
+        .level-card.c-rose::before {
+            background: linear-gradient(90deg, #e11d48, #fb7185);
+        }
+
+        .level-card.span2 {
+            grid-column: span 2;
+        }
+
+        .level-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            margin-bottom: 1.3rem;
+            transition: all var(--transition);
+        }
+
+        .c-blue .level-icon {
+            background: rgba(30, 58, 138, .1);
+            color: #1e3a8a;
+        }
+
+        .c-green .level-icon {
+            background: rgba(5, 150, 105, .1);
+            color: #059669;
+        }
+
+        .c-orange .level-icon {
+            background: rgba(217, 119, 6, .1);
+            color: #d97706;
+        }
+
+        .c-purple .level-icon {
+            background: rgba(124, 58, 237, .1);
+            color: #7c3aed;
+        }
+
+        .c-rose .level-icon {
+            background: rgba(225, 29, 72, .1);
+            color: #e11d48;
+        }
+
+        .level-card:hover .level-icon {
+            transform: scale(1.1) rotateY(20deg);
+        }
+
+        .level-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: .7rem;
+            color: var(--dark);
+        }
+
+        .level-card p {
+            color: var(--gray);
+            font-size: .92rem;
+            line-height: 1.75;
+        }
+
+        .level-years {
+            display: inline-block;
+            margin-top: 1.2rem;
+            padding: .4rem .9rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: .8rem;
+        }
+
+        .c-blue .level-years {
+            background: rgba(30, 58, 138, .1);
+            color: #1e3a8a;
+        }
+
+        .c-green .level-years {
+            background: rgba(5, 150, 105, .1);
+            color: #059669;
+        }
+
+        .c-orange .level-years {
+            background: rgba(217, 119, 6, .1);
+            color: #d97706;
+        }
+
+        .c-purple .level-years {
+            background: rgba(124, 58, 237, .1);
+            color: #7c3aed;
+        }
+
+        .c-rose .level-years {
+            background: rgba(225, 29, 72, .1);
+            color: #e11d48;
+        }
+
+        /* ── STRUCTURES ── */
+        .structures {
+            margin-top: 5rem;
+            padding-top: 4rem;
+            border-top: 2px solid rgba(30, 58, 138, .07);
+        }
+
+        .structures-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .structures-title h3 {
+            font-size: 1.9rem;
+            color: var(--dark);
+        }
+
+        .structures-title p {
+            color: var(--gray);
+            font-size: 1rem;
+            margin-top: .4rem;
+        }
+
+        .structures-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .structure-card {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(30, 58, 138, .12);
+            transition: all var(--transition);
+            position: relative;
+            background: var(--dark);
+        }
+
+        .structure-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 60px rgba(30, 58, 138, .22);
+        }
+
+        .structure-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: transform .5s ease, opacity var(--transition);
+            opacity: .9;
+            loading: lazy;
+        }
+
+        .structure-card:hover img {
+            transform: scale(1.05);
+            opacity: 1;
+        }
+
+        .structure-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2.2rem 1.5rem 1.5rem;
+            background: linear-gradient(to top, rgba(2, 6, 23, .95), transparent);
+            color: white;
+        }
+
+        .structure-label .badge {
+            display: inline-block;
+            padding: .3rem .85rem;
+            background: var(--secondary);
+            color: var(--dark);
+            border-radius: 50px;
+            font-size: .72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            margin-bottom: .6rem;
+        }
+
+        .structure-label h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: .25rem;
+            line-height: 1.3;
+        }
+
+        .structure-label p {
+            font-size: .83rem;
+            color: rgba(255, 255, 255, .72);
+        }
+
+        /* ── CONTACT ── */
+        .contact {
+            padding: 7rem 0;
+            background: var(--dark);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -15%;
+            width: 600px;
+            height: 600px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: .08;
+            filter: blur(100px);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-info h2 {
+            font-size: 2.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info>p {
+            color: rgba(255, 255, 255, .7);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.3rem;
+            background: rgba(255, 255, 255, .05);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, .08);
+            transition: all var(--transition);
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, .1);
+            transform: translateX(8px);
+        }
+
+        .contact-item i {
+            width: 46px;
+            height: 46px;
+            background: var(--secondary);
+            color: var(--dark);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item h4 {
+            font-size: 1rem;
+            margin-bottom: .2rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .contact-item p {
+            color: rgba(255, 255, 255, .7);
+            font-size: .9rem;
+        }
+
+        .contact-item a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .wa-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            margin-top: 1.5rem;
+            padding: .9rem 1.8rem;
+            background: #25D366;
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: .95rem;
+            transition: all var(--transition);
+            box-shadow: 0 4px 18px rgba(37, 211, 102, .35);
+        }
+
+        .wa-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, .5);
+        }
+
+        .map-wrap {
+            border-radius: 24px;
+            overflow: hidden;
+            height: 100%;
+            min-height: 400px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, .3);
+            border: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .map-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            min-height: 400px;
+            display: block;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #020617;
+            color: white;
+            padding: 4rem 0 2rem;
+            border-top: 1px solid rgba(255, 255, 255, .07);
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-top-separator {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(245, 158, 11, .5), transparent);
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand .logo {
+            color: white;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-brand .logo img {
+            height: 40px;
+            border-radius: 8px;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, .55);
+            line-height: 1.9;
+            font-size: .92rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: .8rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, .08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all var(--transition);
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            color: var(--dark);
+            transform: translateY(-4px);
+            border-color: var(--secondary);
+        }
+
+        .footer-col h4 {
+            color: var(--secondary);
+            margin-bottom: 1.3rem;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: .7rem;
+        }
+
+        .footer-col a {
+            color: rgba(255, 255, 255, .55);
+            text-decoration: none;
+            transition: color var(--transition);
+            font-size: .9rem;
+        }
+
+        .footer-col a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, .07);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255, 255, 255, .4);
+            font-size: .85rem;
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+
+        .footer-bottom a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media(max-width:1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text p {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-image-wrap {
+                display: none;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-text h1 {
+                font-size: 2.6rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .levels-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .level-card.span2 {
+                grid-column: span 1;
+            }
+
+            .structures-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .features-list {
+                grid-template-columns: 1fr;
+            }
+
+            .map-wrap {
+                min-height: 280px;
+            }
+
+            .map-wrap iframe {
+                min-height: 280px;
+            }
+        }
+
+        @media(max-width:480px) {
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: .7rem;
+            }
+
+            .stat-number {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="Mensageiro.png" alt="Logo Mensageiro">
+                <div class="logo-text">Politécnico Mensageiro <span>Complexo Escolar Privado</span></div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre Nós</a></li>
+                <li><a href="#ensino">Níveis de Ensino</a></li>
+                <li><a href="#contactos">Contactos</a></li>
+                <li><a href="tel:+244921866430" class="nav-cta"><i class="fas fa-phone"></i> Ligar</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="menuBtn" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- MOBILE NAV -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <nav class="mobile-nav" id="mobileNav">
+        <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre Nós</a>
+        <a href="#ensino">Níveis de Ensino</a>
+        <a href="#contactos">Contactos</a>
+        <a href="tel:+244921866430"><i class="fas fa-phone"></i> +244 921 866 430</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-bg"></div>
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Formando os <em>Líderes</em> do Amanhã</h1>
+                <p>Excelência educacional em Huambo, Angola. Do Ensino Primário ao Médio Técnico, preparando estudantes
+                    para um futuro brilhante desde 2015.</p>
+                <div class="hero-buttons">
+                    <a href="#ensino" class="btn btn-primary"><i class="fas fa-book-open"></i> Conheça os Cursos</a>
+                    <a href="#contactos" class="btn btn-outline"><i class="fas fa-phone"></i> Fale Connosco</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="2154">0</span>
+                        <div class="stat-label">Seguidores</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">10+</span>
+                        <div class="stat-label">Anos de Ensino</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="4">0</span>
+                        <div class="stat-label">Níveis de Ensino</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image-wrap">
+                <div class="hero-img-card">
+                    <img src="Estrutura0.png" alt="Complexo Escolar Privado Mensageiro" loading="lazy">
+                </div>
+                <div class="hero-badge hero-badge-1">
+                    <i class="fas fa-star" style="color:var(--secondary)"></i>
+                    <div class="b-val">Excelência</div>
+                    <div class="b-label">Em Educação</div>
+                </div>
+                <div class="hero-badge hero-badge-2">
+                    <i class="fas fa-users" style="color:var(--accent)"></i>
+                    <div class="b-val">Comunidade</div>
+                    <div class="b-label">Ativa e Engajada</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-down">
+            <span>SCROLL</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- SOBRE NÓS -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img-wrap scroll-reveal">
+                    <div class="about-img-main">
+                        <img src="Estrutura0.png" alt="Edifício do Complexo Escolar Privado Mensageiro" loading="lazy">
+                    </div>
+                    <div class="exp-badge">
+                        <span class="years">10+</span>
+                        <div class="text">Anos de<br>Excelência</div>
+                    </div>
+                </div>
+                <div class="about-content scroll-reveal">
+                    <span class="section-tag">Sobre Nós</span>
+                    <h2 class="section-title">O Espaço do Conhecimento</h2>
+                    <p>O Complexo Escolar Privado Politécnico Mensageiro é uma instituição de ensino localizada no
+                        coração de Huambo, Angola, dedicada a proporcionar educação de qualidade desde o Ensino Primário
+                        até ao Ensino Médio Técnico.</p>
+                    <p>A nossa missão é formar jovens competentes, críticos e responsáveis, preparados para os desafios
+                        do século XXI. Com uma equipa docente qualificada e instalações modernas, oferecemos um ambiente
+                        propício ao aprendizado e ao desenvolvimento pessoal.</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i><span>Ensino personalizado</span></li>
+                        <li><i class="fas fa-check"></i><span>Laboratórios equipados</span></li>
+                        <li><i class="fas fa-check"></i><span>Atividades extracurriculares</span></li>
+                        <li><i class="fas fa-check"></i><span>Cidade Alta, Huambo</span></li>
+                        <li><i class="fas fa-check"></i><span>Docentes qualificados</span></li>
+                        <li><i class="fas fa-check"></i><span>Ambiente seguro e moderno</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POR QUÊ NOS ESCOLHER -->
+    <section class="why-us">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-tag">Por Que Nos Escolher</span>
+                <h2 class="section-title">Uma Referência no Huambo</h2>
+                <p class="section-subtitle" style="color:rgba(255,255,255,.7)">Números que refletem anos de dedicação,
+                    qualidade e compromisso com a formação integral dos nossos estudantes.</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-card scroll-reveal">
+                    <div class="why-icon" style="background:rgba(245,158,11,.15)"><i class="fas fa-user-graduate"
+                            style="color:var(--secondary);font-size:1.6rem"></i></div>
+                    <span class="why-num" data-target="500">0</span>
+                    <div class="why-label">Alunos Formados por Ano</div>
+                </div>
+                <div class="why-card scroll-reveal">
+                    <div class="why-icon" style="background:rgba(16,185,129,.15)"><i class="fas fa-chalkboard-teacher"
+                            style="color:#10b981;font-size:1.6rem"></i></div>
+                    <span class="why-num" data-target="40">0</span>
+                    <div class="why-label">Docentes Qualificados</div>
+                </div>
+                <div class="why-card scroll-reveal">
+                    <div class="why-icon" style="background:rgba(99,102,241,.15)"><i class="fas fa-book"
+                            style="color:#818cf8;font-size:1.6rem"></i></div>
+                    <span class="why-num" data-target="15">0</span>
+                    <div class="why-label">Cursos &amp; Disciplinas</div>
+                </div>
+                <div class="why-card scroll-reveal">
+                    <div class="why-icon" style="background:rgba(251,191,36,.15)"><i class="fas fa-trophy"
+                            style="color:#fbbf24;font-size:1.6rem"></i></div>
+                    <span class="why-num" data-target="10">0</span>
+                    <div class="why-label">Anos de Excelência</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NÍVEIS DE ENSINO -->
+    <section class="education" id="ensino">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-tag">Níveis de Ensino</span>
+                <h2 class="section-title">Oferta Formativa Completa</h2>
+                <p class="section-subtitle">Do primeiro contacto com a escola à formação técnica profissionalizante,
+                    acompanhamos todo o percurso educativo.</p>
+            </div>
+            <div class="levels-grid">
+                <div class="level-card c-blue scroll-reveal">
+                    <div class="level-icon"><i class="fas fa-child"></i></div>
+                    <h3>Ensino Primário</h3>
+                    <p>Fundação sólida para o desenvolvimento académico e pessoal. Metodologias ativas que estimulam a
+                        curiosidade e o gosto pela aprendizagem desde cedo.</p>
+                    <span class="level-years">1ª à 6ª Classes</span>
+                </div>
+                <div class="level-card c-green scroll-reveal">
+                    <div class="level-icon"><i class="fas fa-book-reader"></i></div>
+                    <h3>I Ciclo do Ensino Secundário</h3>
+                    <p>Transição importante na vida escolar do estudante. Consolidamos conhecimentos fundamentais e
+                        preparamos para a especialização futura.</p>
+                    <span class="level-years">7ª, 8ª e 9ª Classes</span>
+                </div>
+                <div class="level-card c-orange scroll-reveal">
+                    <div class="level-icon"><i class="fas fa-user-graduate"></i></div>
+                    <h3>II Ciclo do Ensino Secundário</h3>
+                    <p>Preparação para o ensino superior ou entrada no mercado de trabalho. Cursos científicos e
+                        humanísticos de excelência.</p>
+                    <span class="level-years">10ª, 11ª , 12ª e 13ª Classes</span>
+                </div>
+                <div class="level-card c-purple scroll-reveal">
+                    <div class="level-icon"><i class="fas fa-tools"></i></div>
+                    <h3>Ensino Médio Técnico</h3>
+                    <p>Formação profissionalizante de qualidade. Cursos técnicos que respondem às necessidades do
+                        mercado de trabalho angolano.</p>
+                    <span class="level-years">Técnico Profissional</span>
+                </div>
+                <div class="level-card c-rose span2 scroll-reveal">
+                    <div class="level-icon"><i class="fas fa-palette"></i></div>
+                    <h3>ATL — Atividades de Tempos Livres</h3>
+                    <p>Programa de enriquecimento extracurricular que complementa a formação académica. Desporto, artes,
+                        música, robótica e muito mais para o desenvolvimento integral dos nossos estudantes fora do
+                        horário lectivo normal.</p>
+                    <span class="level-years">Todas as Idades</span>
+                </div>
+            </div>
+
+            <!-- INSTALAÇÕES -->
+            <div class="structures scroll-reveal">
+                <div class="structures-title">
+                    <h3>As Nossas Instalações</h3>
+                    <p>Dois espaços modernos e bem equipados ao serviço da sua formação</p>
+                </div>
+                <div class="structures-grid">
+                    <div class="structure-card">
+                        <img src="Estrutura0.png" alt="Complexo Escolar Privado Mensageiro — Ensino Geral"
+                            loading="lazy">
+                        <div class="structure-label">
+                            <span class="badge">Ensino Geral · 1º Ciclo</span>
+                            <h4>Complexo Escolar Privado Mensageiro</h4>
+                            <p>Ensino Primário e I Ciclo do Ensino Secundário</p>
+                        </div>
+                    </div>
+                    <div class="structure-card">
+                        <img src="Estrutura1.png" alt="Instituto Médio Politécnico Privado Mensageiro" loading="lazy">
+                        <div class="structure-label">
+                            <span class="badge">Ensino Médio Técnico</span>
+                            <h4>Instituto Médio Politécnico Privado Mensageiro</h4>
+                            <p>Cursos técnicos profissionalizantes de excelência</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTOS -->
+    <section class="contact" id="contactos">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info scroll-reveal">
+                    <span class="section-tag"
+                        style="background:rgba(255,255,255,.1);color:var(--secondary)">Contactos</span>
+                    <h2>Visite-nos no Huambo</h2>
+                    <p>Estamos sempre disponíveis para receber novos estudantes e esclarecer todas as suas dúvidas.
+                        Entre em contacto connosco.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Endereço</h4>
+                                <p>Dr. Lacerda — Cidade Alta<br>Huambo, Angola</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <h4>Telefone</h4>
+                                <p><a href="tel:+244921866430">+244 921 866 430</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Horário de Funcionamento</h4>
+                                <p>Aberto 24 horas<br>Secretaria: Seg–Sex, 07h–18h</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-facebook-f"></i>
+                            <div>
+                                <h4>Redes Sociais</h4>
+                                <p><a href="#" target="_blank">Siga-nos no Facebook</a> · 2.154 seguidores</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/244921866430" target="_blank" class="wa-btn">
+                        <i class="fab fa-whatsapp"></i> Falar pelo WhatsApp
+                    </a>
+                </div>
+                <div class="map-wrap scroll-reveal">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3903.3!2d15.7390!3d-12.7760!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ebe80a36e3b3491%3A0x11ef83d1c2e9a28d!2sHuambo%2C%20Angola!5e0!3m2!1spt!2sao!4v1710000000000"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        title="Localização do Politécnico Mensageiro em Huambo"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-top-separator"></div>
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="logo" style="margin-bottom:1rem;display:flex;">
+                        <img src="Mensageiro.png" alt="Logo Mensageiro">
+                        <div class="logo-text" style="font-size:1rem;">Politécnico Mensageiro<span>Complexo Escolar
+                                Privado</span></div>
+                    </a>
+                    <p>Formando gerações de angolanos competentes e responsáveis desde 2015. O espaço do conhecimento em
+                        Huambo, Angola.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/244921866430" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#sobre">Sobre Nós</a></li>
+                        <li><a href="#ensino">Níveis de Ensino</a></li>
+                        <li><a href="#contactos">Contactos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Ensino</h4>
+                    <ul>
+                        <li><a href="#ensino">Ensino Primário</a></li>
+                        <li><a href="#ensino">I Ciclo Secundário</a></li>
+                        <li><a href="#ensino">II Ciclo Secundário</a></li>
+                        <li><a href="#ensino">Médio Técnico</a></li>
+                        <li><a href="#ensino">ATL</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contactos</h4>
+                    <ul>
+                        <li><a href="tel:+244921866430">+244 921 866 430</a></li>
+                        <li><a href="https://wa.me/244921866430">WhatsApp</a></li>
+                        <li><a href="#contactos">Dr. Lacerda, Cidade Alta</a></li>
+                        <li><a href="#contactos">Huambo, Angola</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-top-separator"></div>
+            <div class="footer-bottom">
+                <p>© 2025 Complexo Escolar Privado Politécnico Mensageiro. Todos os direitos reservados.</p>
+                <p>Desenvolvido com <i class="fas fa-heart" style="color:var(--secondary)"></i> em Huambo</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Mobile menu
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const mobileClose = document.getElementById('mobileClose');
+        function openMenu() { mobileNav.classList.add('open'); mobileOverlay.classList.add('open'); }
+        function closeMenu() { mobileNav.classList.remove('open'); mobileOverlay.classList.remove('open'); }
+        menuBtn.addEventListener('click', openMenu);
+        mobileClose.addEventListener('click', closeMenu);
+        mobileOverlay.addEventListener('click', closeMenu);
+        mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            });
+        });
+
+        // Scroll reveal
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        // Counter animation
+        function animateCounter(el, target, duration = 2000, suffix = '') {
+            let start = null;
+            const step = ts => {
+                if (!start) start = ts;
+                const progress = Math.min((ts - start) / duration, 1);
+                const ease = progress < 0.5 ? 2 * progress * progress : -1 + (4 - 2 * progress) * progress;
+                el.textContent = Math.floor(ease * target) + suffix;
+                if (progress < 1) requestAnimationFrame(step);
+                else el.textContent = target + suffix;
+            };
+            requestAnimationFrame(step);
+        }
+
+        const counterObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('[data-target]').forEach(el => {
+                        animateCounter(el, parseInt(el.dataset.target));
+                    });
+                    entry.target.querySelectorAll('.why-num[data-target]').forEach(el => {
+                        animateCounter(el, parseInt(el.dataset.target), 1800, '+');
+                    });
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.4 });
+
+        const heroStats = document.querySelector('.hero-stats');
+        if (heroStats) counterObserver.observe(heroStats);
+        document.querySelectorAll('.why-card').forEach(c => counterObserver.observe(c));
+
+        // Particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 18; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 6 + 3;
+            p.style.cssText = `
+                width:${size}px;height:${size}px;
+                left:${Math.random() * 100}%;
+                animation-duration:${Math.random() * 15 + 10}s;
+                animation-delay:${Math.random() * 10}s;
+                opacity:${Math.random() * .6 + .2};
+            `;
+            particlesContainer.appendChild(p);
+        }
+    </script>
+</body>
+
+</html>
